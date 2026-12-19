@@ -1,0 +1,23 @@
+name: Update site tarball v10.6.2
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verified v10.6.2 tarball
+        run: |
+          curl -fsSL -A "curl/8.0" -o manualpick_site.tar.gz "https://tmpfiles.org/dl/1797639276.32dbdd663773dea2/wYAdBxbxNWAz/manualpick_site_v1062.tar.gz"
+          echo "62f65dcaf5abd9a63c9b33ac05731c754f77117459e12d802e5fdb9875784710  manualpick_site.tar.gz" | sha256sum -c -
+      - name: Commit updated tarball
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manualpick_site.tar.gz
+          git commit -m "Deploy ManualPick v10.6.2 — /symptoms/ 분할 행 이중 패딩 수정·목록 정렬 점검·35종(philips-hd9257) 합류"
+          git push
